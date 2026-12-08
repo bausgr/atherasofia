@@ -1,0 +1,71 @@
+/* Admin styles (Tailwind v4). Built to public/css/admin.css by npm run build:css. */
+@import "tailwindcss" source(none);
+@source "../../public/admin";
+@source "../../public/js/layout.js";
+@source "../../public/js/auth.js";
+@source "../../public/js/ui.js";
+
+@theme {
+  --color-green: #8DB33A;
+  --color-leaf: #EEF3E2;
+  --color-moss: #C8DD94;
+  --color-ink: #1B2112;
+  --color-graphite: #4E5741;
+  --color-paper: #F7F9F2;
+  --color-danger: #B42318;
+  --color-rule: #C9DCEB;
+  --font-sans: "Alegreya Sans", system-ui, sans-serif;
+}
+
+body { @apply bg-paper text-ink font-sans antialiased; font-size: 1.0625rem; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 4px; }
+/* The sidebar is ink: an ink ring would vanish there, so use the green (6.7:1 on ink). */
+.bg-ink :focus-visible { outline-color: var(--color-green); }
+/* The upload input is visually hidden: show its focus on the drop zone around it. */
+.drop:has(input:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+.nav-link[aria-current="page"] { @apply bg-green text-ink font-bold; }
+dialog::backdrop { background: rgb(27 33 18 / .55); }
+.drop.is-over { @apply border-ink bg-moss/40; }
+.ruled {
+  background-image:
+    linear-gradient(90deg, transparent 3.5rem, #E9A0A0 3.5rem, #E9A0A0 calc(3.5rem + 2px), transparent calc(3.5rem + 2px)),
+    repeating-linear-gradient(180deg, transparent 0 2.35rem, rgba(27,33,18,.12) 2.35rem calc(2.35rem + 1px));
+}
+
+@layer components {
+  .card { @apply rounded-lg border border-ink/10 bg-white; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 min-h-11 font-bold disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-ink { @apply bg-ink text-white hover:bg-graphite; }
+  .btn-line { @apply border-2 border-ink/20 bg-white hover:border-ink; }
+  .btn-danger { @apply bg-danger text-white hover:bg-ink; }
+  .icon-btn { @apply grid size-11 place-items-center rounded-md text-graphite hover:bg-leaf hover:text-ink; }
+  .icon-btn-float { @apply grid size-11 place-items-center rounded-md bg-white/95 text-ink shadow hover:bg-leaf; }
+  .field { @apply w-full rounded-md border-2 border-ink/20 bg-white px-3 py-2.5 min-h-11 focus:border-ink; }
+  .field[aria-invalid] { @apply border-danger; }
+  .label { @apply block font-bold mb-1.5; }
+  .hint { @apply mt-1 text-sm text-graphite; }
+  .field-error { @apply mt-1 font-medium text-danger; }
+  .form-error { @apply rounded-md border-2 border-danger bg-danger/5 px-4 py-3 font-medium text-danger; }
+  .th { @apply px-4 py-3 font-bold; }
+  .td { @apply px-4 py-2; }
+  .dlg { @apply m-auto w-[min(34rem,calc(100%-2rem))] rounded-lg border-2 border-ink p-0 shadow-[8px_8px_0_#1B2112]; }
+}
+
+/* Quill editor in the admin palette. */
+.ql-toolbar.ql-snow { @apply rounded-t-md border-2 border-ink/20 bg-leaf font-sans; }
+.ql-container.ql-snow { @apply rounded-b-md border-2 border-t-0 border-ink/20 bg-white font-sans; font-size: 1.0625rem; }
+.ql-editor { min-height: 14rem; }
+/* Quill writes its picker and link-tooltip labels in CSS, in English: Greek versions. */
+.ql-snow .ql-picker.ql-header { width: 9rem; }
+.ql-snow .ql-picker.ql-header .ql-picker-label::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item::before { content: 'Κείμενο'; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: 'Επικεφαλίδα'; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: 'Υπότιτλος'; }
+.ql-snow .ql-tooltip::before { content: 'Σύνδεσμος:'; }
+.ql-snow .ql-tooltip[data-mode="link"]::before { content: 'Διεύθυνση:'; }
+.ql-snow .ql-tooltip a.ql-action::after { content: 'Αλλαγή'; }
+.ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: 'Αποθήκευση'; }
+.ql-snow .ql-tooltip a.ql-remove::before { content: 'Αφαίρεση'; }
+.ql-snow .ql-toolbar button, .ql-snow.ql-toolbar button { width: 2.25rem; height: 2.25rem; }

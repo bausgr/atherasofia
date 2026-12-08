@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Μαθήματα · Διαχείριση Αθέρα Σοφία</title>
+  <link rel="icon" href="/images/favicon.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-page="courses" class="invisible">
+  <div class="flex min-h-screen">
+    <div id="sidebar-slot"></div>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <div id="header-slot"></div>
+      <main class="flex-1 p-4 sm:p-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 class="text-3xl font-black sm:text-4xl">Μαθήματα</h1>
+            <p class="mt-1 text-graphite">Τα μαθήματα και οι εβδομαδιαίες ώρες κάθε τάξης, όπως εμφανίζονται στα προγράμματα σπουδών.</p>
+          </div>
+          <button type="button" class="btn btn-ink" id="newBtn"><i aria-hidden="true" class="fas fa-plus"></i>Νέο μάθημα</button>
+        </div>
+
+        <div class="card mt-8">
+          <form id="filters" class="flex flex-wrap gap-3 border-b border-ink/10 p-4" role="search">
+            <div class="relative grow sm:w-72 sm:grow-0">
+              <label for="q" class="sr-only">Αναζήτηση μαθήματος</label>
+              <i aria-hidden="true" class="fas fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-graphite"></i>
+              <input id="q" type="search" placeholder="Αναζήτηση μαθήματος" class="field !pl-9">
+            </div>
+            <div class="grow sm:w-80 sm:grow-0">
+              <label for="filter" class="sr-only">Φιλτράρισμα ανά τάξη</label>
+              <select id="filter" class="field"><option value="">Όλες οι τάξεις</option></select>
+            </div>
+            <p class="ml-auto self-center text-graphite" id="count" aria-live="polite"></p>
+          </form>
+          <div class="relative overflow-x-auto">
+            <table class="w-full min-w-[40rem] text-left">
+              <caption class="sr-only">Λίστα μαθημάτων</caption>
+              <thead class="bg-leaf/60 text-graphite">
+                <tr><th scope="col" class="th">Μάθημα</th><th scope="col" class="th">Τάξη</th><th scope="col" class="th text-right">Ώρες / εβδ.</th><th scope="col" class="th text-right">Σειρά</th><th scope="col" class="th"><span class="sr-only">Ενέργειες</span></th></tr>
+              </thead>
+              <tbody id="rows" class="divide-y divide-ink/10"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="editDlg" aria-labelledby="editTitle" class="dlg">
+    <form class="p-6 sm:p-8" id="editForm" novalidate>
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="editTitle" class="text-2xl font-black">Νέο μάθημα</h2>
+        <button type="button" class="icon-btn -mr-2 -mt-2" data-close aria-label="Κλείσιμο"><i aria-hidden="true" class="fas fa-xmark"></i></button>
+      </div>
+      <div class="mt-6 grid gap-5">
+        <p data-form-error class="form-error hidden" role="alert"></p>
+        <div><label class="label" for="f-title">Τίτλος μαθήματος</label><input id="f-title" name="title" class="field" required maxlength="120" aria-describedby="f-title-err"><p id="f-title-err" data-field-error="title" class="field-error hidden"></p></div>
+        <div><label class="label" for="f-cur">Τάξη</label><select id="f-cur" name="curriculumId" class="field" required aria-describedby="f-cur-err"></select><p id="f-cur-err" data-field-error="curriculumId" class="field-error hidden"></p></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div><label class="label" for="f-hours">Ώρες την εβδομάδα</label><input id="f-hours" name="hours" type="number" min="1" max="20" class="field" required aria-describedby="f-hours-err"><p id="f-hours-err" data-field-error="hours" class="field-error hidden"></p></div>
+          <div><label class="label" for="f-order">Σειρά εμφάνισης</label><input id="f-order" name="order" type="number" min="1" max="999" class="field" required aria-describedby="f-order-hint f-order-err"><p id="f-order-hint" class="hint">1 = πρώτο στη λίστα της τάξης</p><p id="f-order-err" data-field-error="order" class="field-error hidden"></p></div>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-end gap-2">
+        <button type="button" class="btn btn-line" data-close>Ακύρωση</button>
+        <button type="submit" class="btn btn-ink" id="saveBtn">Αποθήκευση μαθήματος</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/admin/js/courses.js"></script>
+</body>
+</html>

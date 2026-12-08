@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Σύνδεση · Διαχείριση Αθέρα Σοφία</title>
+  <link rel="icon" href="/images/favicon.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="grid min-h-screen lg:grid-cols-2">
+  <section class="ruled hidden flex-col justify-between border-r-2 border-ink bg-green p-12 pl-24 lg:flex" aria-hidden="true">
+    <img src="/images/logo.png" alt="" width="709" height="302" class="h-20 w-auto self-start rounded border-2 border-ink bg-white p-2">
+    <div>
+      <p class="max-w-md text-5xl font-black leading-tight">Διαχείριση της ιστοσελίδας του φροντιστηρίου</p>
+      <p class="mt-4 max-w-md text-xl">Προγράμματα σπουδών, υπηρεσίες, φωτογραφίες και ανακοινώσεις σε ένα σημείο.</p>
+    </div>
+    <p class="font-bold">Φροντιστήρια Μέσης Εκπαίδευσης Αθέρα Σοφία</p>
+  </section>
+
+  <main class="flex items-center justify-center p-6">
+    <div class="w-full max-w-sm">
+      <img src="/images/logo.png" alt="Αθέρα Σοφία" width="709" height="302" class="h-16 w-auto rounded border-2 border-ink bg-white p-1.5 lg:hidden">
+      <h1 class="mt-8 text-4xl font-black lg:mt-0">Σύνδεση</h1>
+      <p class="mt-2 text-graphite">Συνδεθείτε με τον λογαριασμό διαχειριστή.</p>
+
+      <form class="mt-8 grid gap-5" id="loginForm" novalidate>
+        <div id="notice" class="hidden" role="alert"></div>
+        <div>
+          <label for="email" class="label">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required class="field" aria-describedby="emailError">
+          <p id="emailError" class="field-error hidden"></p>
+        </div>
+        <div>
+          <label for="password" class="label">Κωδικός</label>
+          <div class="relative">
+            <input id="password" name="password" type="password" autocomplete="current-password" required class="field !pr-12" aria-describedby="passwordError">
+            <button type="button" id="togglePw" class="absolute inset-y-0 right-0 grid w-12 place-items-center text-graphite hover:text-ink" aria-label="Εμφάνιση κωδικού" aria-pressed="false"><i aria-hidden="true" class="fas fa-eye"></i></button>
+          </div>
+          <p id="passwordError" class="field-error hidden"></p>
+        </div>
+        <label for="remember" class="flex min-h-11 cursor-pointer items-center gap-3">
+          <input type="checkbox" id="remember" name="remember" class="size-5 accent-ink">
+          <span>Να με θυμάσαι σε αυτή τη συσκευή</span>
+        </label>
+        <button type="submit" id="submitBtn" class="btn btn-ink">Σύνδεση</button>
+      </form>
+      <p class="mt-8 text-sm text-graphite">Ξεχάσατε τον κωδικό; Επικοινωνήστε με τον υπεύθυνο της ιστοσελίδας.</p>
+    </div>
+  </main>
+  <script src="/admin/js/login.js"></script>
+</body>
+</html>

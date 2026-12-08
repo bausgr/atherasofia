@@ -1,0 +1,113 @@
+// Data model for the Αθέρα Σοφία site and its admin panel. Connection URLs live in prisma.config.ts / .env.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  STAFF
+  CUSTOMER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  name          String
+  email         String         @unique
+  // argon2id hash. Null for users who cannot sign in (e.g. customers).
+  passwordHash  String?
+  role          Role           @default(CUSTOMER)
+  status        UserStatus     @default(ACTIVE)
+  refreshTokens RefreshToken[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+// One row per issued refresh token. Only the SHA-256 hash of the token is stored.
+// Rotated on every refresh; revoked on logout.
+model RefreshToken {
+  id        Int       @id @default(autoincrement())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// A class/stream shown as one tab in «Προγράμματα σπουδών» (e.g. «Γ΄ Λυκείου» + «Ομάδα Θετικών Σπουδών»).
+model Curriculum {
+  id        Int      @id @default(autoincrement())
+  title     String
+  subtitle  String?
+  order     Int
+  courses   Course[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+// A course of a class with its weekly hours. A class with courses cannot be deleted (Restrict + route guard).
+model Course {
+  id           Int        @id @default(autoincrement())
+  title        String
+  hours        Int
+  order        Int
+  curriculum   Curriculum @relation(fields: [curriculumId], references: [id], onDelete: Restrict)
+  curriculumId Int
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([curriculumId, order])
+}
+
+// «Εκπαιδευτικές υπηρεσίες». fileUrl: a Vercel Blob URL, a /legacy/... path, or null (no PDF yet).
+model Service {
+  id        Int      @id @default(autoincrement())
+  title     String
+  fileUrl   String?
+  order     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+// Photos of «Οι χώροι μας». imageUrl: a Vercel Blob URL or a /legacy/... path.
+model GalleryImage {
+  id        Int      @id @default(autoincrement())
+  alt       String
+  imageUrl  String
+  order     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+// «Νέα και ανακοινώσεις». html is sanitised on the server before it is stored.
+model News {
+  id          Int      @id @default(autoincrement())
+  title       String
+  html        String   @db.Text
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([publishedAt])
+}

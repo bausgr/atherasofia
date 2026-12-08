@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Νέα · Διαχείριση Αθέρα Σοφία</title>
+  <link rel="icon" href="/images/favicon.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/vendor/quill/quill.snow.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-page="news" class="invisible">
+  <div class="flex min-h-screen">
+    <div id="sidebar-slot"></div>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <div id="header-slot"></div>
+      <main class="flex-1 p-4 sm:p-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 class="text-3xl font-black sm:text-4xl">Νέα και ανακοινώσεις</h1>
+            <p class="mt-1 text-graphite">Η ιστοσελίδα δείχνει τις τρεις πιο πρόσφατες· μια ανακοίνωση με μελλοντική ημερομηνία εμφανίζεται από εκείνη τη μέρα. Χωρίς ανακοινώσεις η ενότητα δεν εμφανίζεται.</p>
+          </div>
+          <button type="button" class="btn btn-ink" id="newBtn"><i aria-hidden="true" class="fas fa-plus"></i>Νέα ανακοίνωση</button>
+        </div>
+
+        <div class="card mt-8 relative overflow-x-auto">
+          <table class="w-full min-w-[36rem] text-left">
+            <caption class="sr-only">Λίστα ανακοινώσεων</caption>
+            <thead class="bg-leaf/60 text-graphite">
+              <tr><th scope="col" class="th">Τίτλος</th><th scope="col" class="th">Ημερομηνία</th><th scope="col" class="th">Στην ιστοσελίδα</th><th scope="col" class="th"><span class="sr-only">Ενέργειες</span></th></tr>
+            </thead>
+            <tbody id="rows" class="divide-y divide-ink/10"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="editDlg" aria-labelledby="editTitle" class="dlg !w-[min(48rem,calc(100%-2rem))]">
+    <form class="p-6 sm:p-8" id="editForm" novalidate>
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="editTitle" class="text-2xl font-black">Νέα ανακοίνωση</h2>
+        <button type="button" class="icon-btn -mr-2 -mt-2" data-close aria-label="Κλείσιμο"><i aria-hidden="true" class="fas fa-xmark"></i></button>
+      </div>
+      <div class="mt-6 grid gap-5">
+        <p data-form-error class="form-error hidden" role="alert"></p>
+        <div class="grid gap-4 sm:grid-cols-[1fr_12rem]">
+          <div><label class="label" for="f-title">Τίτλος</label><input id="f-title" name="title" class="field" required maxlength="200" aria-describedby="f-title-err"><p id="f-title-err" data-field-error="title" class="field-error hidden"></p></div>
+          <div><label class="label" for="f-date">Ημερομηνία</label><input id="f-date" name="publishedAt" type="date" class="field" required aria-describedby="f-date-err"><p id="f-date-err" data-field-error="publishedAt" class="field-error hidden"></p></div>
+        </div>
+        <div>
+          <p class="label" id="f-html-label">Κείμενο</p>
+          <div id="editor" aria-labelledby="f-html-label"></div>
+          <input type="hidden" name="html">
+          <p data-field-error="html" class="field-error hidden"></p>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-end gap-2">
+        <button type="button" class="btn btn-line" data-close>Ακύρωση</button>
+        <button type="submit" class="btn btn-ink" id="saveBtn">Αποθήκευση ανακοίνωσης</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/vendor/quill/quill.js"></script>
+  <script src="/admin/js/news.js"></script>
+</body>
+</html>

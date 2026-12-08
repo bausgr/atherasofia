@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Φροντιστήρια Μέσης Εκπαίδευσης Αθέρα Σοφία · Πάτημα Χαλανδρίου</title>
+  <meta name="description" content="Φροντιστήριο Αθέρα Σοφία στο Πάτημα Χαλανδρίου: προετοιμασία για Πανελλαδικές, καθημερινή μελέτη δημοτικού και γυμνασίου, επαγγελματικός προσανατολισμός.">
+  <link rel="icon" href="/images/favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2">Μετάβαση στο περιεχόμενο</a>
+
+  <header class="sticky top-0 z-[1100] bg-green border-b-2 border-ink">
+    <nav class="wrap flex items-center justify-between gap-4 py-3" aria-label="Κύρια πλοήγηση">
+      <a href="#top" class="shrink-0"><img src="/images/logo.png" alt="Αθέρα Σοφία, αρχική" width="709" height="302" class="bg-white p-1 h-14 w-auto rounded border-2 border-ink"></a>
+      <button type="button" class="lg:hidden btn btn-paper !px-4" data-nav-toggle aria-expanded="false" aria-controls="site-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Μενού
+      </button>
+      <ul id="site-menu" class="hidden lg:flex absolute lg:static inset-x-0 top-full flex-col lg:flex-row lg:items-center gap-1 bg-green p-4 lg:p-0 border-b-2 lg:border-0 border-ink">
+        <li><a class="navlink block" href="#frontistirio">Το φροντιστήριο</a></li>
+        <% if (programmes.length) { %><li><a class="navlink block" href="#programmata">Προγράμματα</a></li><% } %>
+        <% if (services.length) { %><li><a class="navlink block" href="#services">Υπηρεσίες</a></li><% } %>
+        <li><a class="navlink block" href="#sep">Σ.Ε.Π.</a></li>
+        <li><a class="navlink block" href="#dimotiko">Δημοτικό</a></li>
+        <% if (news.length) { %><li><a class="navlink block" href="#news">Νέα</a></li><% } %>
+        <% if (gallery.length) { %><li><a class="navlink block" href="#gallery">Φωτογραφίες</a></li><% } %>
+        <li><a class="btn btn-ink !py-2 lg:ml-2" href="#contact">Επικοινωνία</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="ruled border-b-2 border-ink">
+      <div class="wrap grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center py-16 sm:py-24 sm:pl-24">
+        <div>
+          <p class="text-xl font-bold text-graphite">Δημοτικό · Γυμνάσιο · Λύκειο</p>
+          <h1 class="mt-3 text-5xl sm:text-7xl font-black leading-[0.98]">Προετοιμασία για Πανελλαδικές Εξετάσεις</h1>
+          <p class="mt-6 text-2xl font-medium"><span class="bg-green px-1.5 box-decoration-clone">Καθημερινή μελέτη Δημοτικού–Γυμνασίου</span></p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <% if (programmes.length) { %><a class="btn btn-ink" href="#programmata">Προγράμματα σπουδών</a><% } %>
+            <% if (services.length) { %><a class="btn btn-paper" href="#services">Εκπαιδευτικές υπηρεσίες</a><% } %>
+          </div>
+        </div>
+        <div class="relative mx-auto w-full max-w-sm">
+          <figure class="relative rotate-3 border-2 border-ink bg-white p-3 pb-12 shadow-[0_8px_0_#1B2112]">
+            <img src="/legacy/gallery/IMG-02dc6517009ee9a910fa819a17744776-V.jpg" alt="Αίθουσα του φροντιστηρίου με την πένα του λογότυπου στον τοίχο" width="1200" height="1600" class="aspect-[4/5] w-full object-cover" fetchpriority="high">
+            <figcaption class="absolute bottom-3 left-4 font-bold">Πάτημα Χαλανδρίου, από το 2014</figcaption>
+          </figure>
+          <% if (contact.phone) { %>
+          <a href="<%= contact.phone.href %>" class="absolute -top-5 -left-6 -rotate-6 rounded-full bg-moss border-2 border-ink px-5 py-3 font-black text-lg shadow-[0_4px_0_#1B2112]"><span class="sr-only">Τηλέφωνο: </span><%= contact.phone.text %></a>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+    <section id="frontistirio" class="section">
+      <div class="wrap">
+        <h2 class="h2">Το φροντιστήριο</h2>
+        <div class="mt-10 grid lg:grid-cols-2 gap-12">
+          <div class="space-y-4 lead">
+            <p>Το φροντιστήριο μέσης εκπαίδευσης Αθέρα Σοφία ιδρύθηκε το 2014 επί της οδού Μελίνας Μερκούρη 36 στο Πάτημα Χαλανδρίου.</p>
+            <p>Το 2016 εγκαινιάστηκε το νέο παράρτημα επί της οδού Ηρακλείτου 92 και Παύλου Μπακογιάννη 82 στο Πάτημα Χαλανδρίου.</p>
+            <p>Στα φροντιστήριά μας προσφέρουμε ολοκληρωμένα προγράμματα σπουδών για μαθητές δημοτικού, γυμνασίου και λυκείου.</p>
+            <p>Πέρα όμως από τη γνώση, οι μαθητές χρειάζονται καθοδήγηση. Γι’ αυτό προσφέρουμε επιπλέον εκπαιδευτικές υπηρεσίες, όπως το τεστ επαγγελματικού προσανατολισμού.</p>
+            <div class="grid grid-cols-2 gap-4 pt-4">
+              <img src="/images/hero.jpg" alt="Αίθουσα με πίνακα που γράφει «Καλή σχολική χρονιά»" width="1280" height="719" loading="lazy" class="aspect-square w-full object-cover border-2 border-ink">
+              <img src="/images/frontistirio1.jpg" alt="Χώρος διδασκαλίας του φροντιστηρίου" width="1836" height="2099" loading="lazy" class="aspect-square w-full object-cover border-2 border-ink">
+            </div>
+          </div>
+          <div class="self-start border-2 border-ink bg-leaf p-7 sm:p-9 shadow-[8px_8px_0_#1B2112]">
+            <h3 class="text-3xl font-black">Τι κερδίζει ο μαθητής</h3>
+            <ul class="mt-6 grid gap-3 text-lg">
+              <% for (const item of ['Ολιγομελή και ομοιογενή τμήματα', 'Έμπειρο διδακτικό προσωπικό', 'Τακτικές προσομοιωτικές εξετάσεις', 'Δωρεάν σημειώσεις και συγγράμματα', 'Συχνή ενημέρωση γονέων', 'Τμήματα για μαθητές επαγγελματικών λυκείων (ΕΠΑΛ)', 'Τμήματα καθημερινής μελέτης', 'Προετοιμασία για πρότυπα σχολεία και διαγωνισμούς', 'Ειδικές τιμές σε ανέργους, αδέρφια και πολύτεκνους', 'Δωρεάν εγγραφή']) { %>
+              <li class="flex gap-3"><%- include('partials/check') %><%= item %></li>
+              <% } %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <% if (programmes.length) { %>
+    <section id="programmata" class="section bg-leaf border-y-2 border-ink">
+      <div class="wrap">
+        <h2 class="h2">Προγράμματα σπουδών</h2>
+        <p class="mt-4 lead">Κάθε τετράγωνο είναι μία ώρα διδασκαλίας την εβδομάδα.</p>
+        <div class="mt-10" data-programmes>
+          <div role="tablist" aria-label="Τάξεις" class="flex gap-1 overflow-x-auto">
+            <% programmes.forEach((p, i) => { %>
+            <button type="button" role="tab" class="prog-tab" id="<%= p.id %>-tab" aria-controls="<%= p.id %>" aria-selected="<%= i === 0 %>" tabindex="<%= i === 0 ? 0 : -1 %>">
+              <span class="prog-tab-title"><%= p.title %></span><% if (p.subtitle) { %><span class="prog-tab-sub"><%= p.subtitle %></span><% } %>
+            </button>
+            <% }) %>
+          </div>
+          <% programmes.forEach((p, i) => { %>
+          <div role="tabpanel" class="prog-panel" id="<%= p.id %>" aria-labelledby="<%= p.id %>-tab" tabindex="0"<%= i === 0 ? '' : ' hidden' %>>
+            <div class="prog-head">
+              <h3 class="prog-title"><%= p.title %><% if (p.subtitle) { %> <span class="prog-sub"><%= p.subtitle %></span><% } %></h3>
+              <p class="prog-total"><%= p.total %> ώρες την εβδομάδα</p>
+            </div>
+            <ul>
+              <% for (const c of p.courses) { %>
+              <li class="prog-row"><span class="prog-name"><%= c.title %></span><span class="prog-pips" aria-hidden="true"><%- '<span class="pip"></span>'.repeat(Math.min(c.hours, 12)) %></span><span class="prog-hours"><%= c.label %></span></li>
+              <% } %>
+            </ul>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+    <% } %>
+
+    <% if (services.length) { %>
+    <section id="services" class="section">
+      <div class="wrap">
+        <h2 class="h2">Εκπαιδευτικές υπηρεσίες</h2>
+        <ul class="mt-10 border-t-2 border-ink">
+          <% for (const s of services) { %>
+          <li class="flex flex-col sm:grid sm:grid-cols-[1fr_auto] sm:items-center gap-4 border-b-2 border-ink py-6">
+            <h3 class="text-2xl sm:text-3xl font-extrabold"><%= s.title %></h3>
+            <% if (s.fileUrl) { %>
+            <a class="btn btn-paper !py-2 self-start sm:justify-self-start" href="<%= s.fileUrl %>" target="_blank" rel="noopener">Ενημερωτικό PDF<span class="sr-only">: <%= s.title %> (ανοίγει σε νέα καρτέλα)</span></a>
+            <% } else { %>
+            <span class="font-bold text-graphite">Πληροφορίες στη γραμματεία</span>
+            <% } %>
+          </li>
+          <% } %>
+        </ul>
+      </div>
+    </section>
+    <% } %>
+
+    <section id="sep" class="section bg-ink text-white">
+      <div class="wrap">
+        <h2 class="h2 max-w-3xl">Τεστ επαγγελματικού προσανατολισμού</h2>
+        <div class="mt-10 grid lg:grid-cols-2 gap-12">
+          <div class="space-y-4 text-xl text-white/85 max-w-[58ch]">
+            <p>Το φροντιστήριο «Αθέρα Σοφία», κατανοώντας την ανάγκη και την αγωνία της σωστής επιλογής σπουδών και επαγγέλματος, παρέχει στους μαθητές τη δυνατότητα να συμμετάσχουν σε ατομικό πρόγραμμα Συμβουλευτικής &amp; Επαγγελματικού Προσανατολισμού σε συνεργασία με το κέντρο «Αριάδνη».</p>
+            <p>Οι μαθητές συμπληρώνουν μια σειρά από τεστ που αφορούν στην προσωπικότητα, τις προτιμήσεις και τις επαγγελματικές τους αξίες, ώστε να προσδιοριστούν οι σπουδές και τα επαγγέλματα που τους ταιριάζουν.</p>
+          </div>
+          <div>
+            <p class="text-xl font-extrabold text-green">Δύο συναντήσεις</p>
+            <ol class="mt-5 grid gap-5">
+              <li class="border-2 border-green p-6"><p class="text-2xl font-black">1η συνάντηση</p><p class="mt-2 text-white/85">Ερωτηματολόγια και προσωπική συζήτηση με Σύμβουλο Σταδιοδρομίας για ενδιαφέροντα, προβληματισμούς και μελλοντικά σχέδια.</p></li>
+              <li class="border-2 border-green p-6"><p class="text-2xl font-black">2η συνάντηση</p><p class="mt-2 text-white/85">Ατομική έκθεση με το επαγγελματικό προφίλ του μαθητή, που την αναλύει ο Σύμβουλος. Μπορούν να είναι παρόντες και οι γονείς.</p></li>
+            </ol>
+            <p class="mt-6 text-lg">Δηλώστε συμμετοχή στη γραμματεία: την επιλογή σπουδών και επαγγέλματος δεν πρέπει να την αφήνουμε στην τύχη!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dimotiko" class="section">
+      <div class="wrap grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <h2 class="h2">Δημοτικό</h2>
+          <div class="mt-6 space-y-4 lead">
+            <p>Το πρόγραμμα καθημερινής σχολικής μελέτης για μαθητές δημοτικού στοχεύει στην προετοιμασία όλων των μαθημάτων της επόμενης μέρας, αλλά και στην κάλυψη μαθησιακών κενών.</p>
+            <p>Επιπλέον, ο μαθητής προετοιμάζεται πλήρως για τα διαγωνίσματα του σχολείου.</p>
+          </div>
+          <p class="mt-8 text-xl font-extrabold">Εξειδικευμένοι καθηγητές μαθαίνουν στα παιδιά να:</p>
+          <ul class="mt-4 flex flex-wrap gap-2.5">
+            <% ['οργανώνουν το διάβασμά τους', 'διαχειρίζονται τον χρόνο τους', 'στηρίζονται στις δυνάμεις τους', 'αναπτύσσουν κριτική ικανότητα', 'καλλιεργούν το πνεύμα και την κοινωνικότητά τους', 'κατανοούν καλύτερα μέσα από νέες τεχνολογίες (STEM)'].forEach((skill, i) => { %>
+            <li class="rounded-full border-2 border-ink <%= ['bg-moss', 'bg-leaf', 'bg-white'][i % 3] %> px-4 py-1.5 font-medium"><%= skill %></li>
+            <% }) %>
+          </ul>
+        </div>
+        <figure class="-rotate-2 border-2 border-ink bg-white p-3 pb-12 shadow-[0_8px_0_#1B2112] max-w-md mx-auto relative">
+          <img src="/images/frontistirio2.jpg" alt="Τραπέζι μελέτης σε αίθουσα του φροντιστηρίου" width="719" height="1280" loading="lazy" class="aspect-[4/5] w-full object-cover">
+          <figcaption class="absolute bottom-3 left-4 font-bold">Μελίνας Μερκούρη 36</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <% if (news.length) { %>
+    <section id="news" class="section ruled border-y-2 border-ink">
+      <div class="wrap sm:pl-24">
+        <h2 class="h2">Νέα και ανακοινώσεις</h2>
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <% for (const n of news) { %>
+          <article class="border-2 border-ink bg-white p-6 shadow-[6px_6px_0_#8DB33A]">
+            <time class="font-bold text-graphite" datetime="<%= n.iso %>"><%= n.date %></time>
+            <h3 class="mt-2 text-2xl font-extrabold leading-tight"><%= n.title %></h3>
+            <div class="news-body mt-3 text-graphite"><%- n.html %></div>
+          </article>
+          <% } %>
+        </div>
+      </div>
+    </section>
+    <% } %>
+
+    <% if (gallery.length) { %>
+    <section id="gallery" class="section" data-gallery>
+      <div class="wrap">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="h2">Οι χώροι μας</h2>
+          <div class="flex gap-2">
+            <button type="button" data-prev class="btn btn-paper !px-3" aria-label="Προηγούμενη φωτογραφία"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" data-next class="btn btn-paper !px-3" aria-label="Επόμενη φωτογραφία"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <ul class="gal-track mt-6" data-track tabindex="0" aria-label="Φωτογραφίες των χώρων">
+          <% gallery.forEach((g, i) => { %>
+          <li class="gal-item"><img src="<%= g.imageUrl %>" alt="<%= g.alt %>" loading="lazy"></li>
+          <% }) %>
+        </ul>
+      </div>
+    </section>
+    <% } %>
+
+    <section id="contact" class="section bg-green border-t-2 border-ink">
+      <div class="wrap grid lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="h2">Επικοινωνήστε μαζί μας</h2>
+          <p class="mt-4 text-xl max-w-xl">Στείλτε μας μήνυμα ή περάστε από τη γραμματεία σε ένα από τα δύο παραρτήματα.</p>
+          <div class="mt-8 grid sm:grid-cols-2 gap-4">
+            <% for (const b of branches) { %>
+            <address class="not-italic border-2 border-ink bg-white p-5"><p class="font-extrabold"><%= b.name %></p><p class="text-graphite"><%= b.area %><br><%= b.levels %></p></address>
+            <% } %>
+          </div>
+          <div class="mt-4 h-64 overflow-hidden border-2 border-ink bg-leaf" data-map="<%= mapData %>" role="region" aria-label="Χάρτης με τα δύο παραρτήματα στο Πάτημα Χαλανδρίου"></div>
+          <% if (contact.phone || contact.email || contact.hours) { %>
+          <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-lg">
+            <% if (contact.phone) { %><li><a class="font-extrabold underline underline-offset-4" href="<%= contact.phone.href %>"><%= contact.phone.text %></a></li><% } %>
+            <% if (contact.email) { %><li><a class="font-extrabold underline underline-offset-4" href="<%= contact.email.href %>"><%= contact.email.text %></a></li><% } %>
+            <% if (contact.hours) { %><li><%= contact.hours %></li><% } %>
+          </ul>
+          <% } %>
+        </div>
+        <form class="self-start border-2 border-ink bg-white p-7 sm:p-10 shadow-[8px_8px_0_#1B2112]" data-contact novalidate>
+          <h3 class="text-3xl font-black">Στείλτε μήνυμα</h3>
+          <div class="mt-6 grid gap-5">
+            <div><label for="c-name" class="block font-bold mb-1.5">Ονοματεπώνυμο</label><input id="c-name" name="name" class="field" required minlength="2" maxlength="100" autocomplete="name" aria-describedby="c-name-err"><p id="c-name-err" class="field-error" hidden></p></div>
+            <div><label for="c-email" class="block font-bold mb-1.5">Email</label><input id="c-email" name="email" type="email" class="field" required maxlength="254" autocomplete="email" aria-describedby="c-email-err"><p id="c-email-err" class="field-error" hidden></p></div>
+            <div><label for="c-phone" class="block font-bold mb-1.5">Τηλέφωνο <span class="font-medium text-graphite">(προαιρετικό)</span></label><input id="c-phone" name="phone" type="tel" class="field" maxlength="30" autocomplete="tel" aria-describedby="c-phone-err"><p id="c-phone-err" class="field-error" hidden></p></div>
+            <div><label for="c-msg" class="block font-bold mb-1.5">Μήνυμα</label><textarea id="c-msg" name="message" rows="5" class="field" required minlength="10" maxlength="5000" aria-describedby="c-message-err"></textarea><p id="c-message-err" class="field-error" hidden></p></div>
+            <div class="hp" aria-hidden="true"><label for="c-website">Ιστοσελίδα</label><input id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn-ink" type="submit">Αποστολή μηνύματος</button>
+            <p role="status" class="font-bold" data-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink text-white">
+    <div class="wrap py-12 grid md:grid-cols-[1.3fr_1fr_auto] gap-10">
+      <div><img src="/images/logo.png" alt="Αθέρα Σοφία" width="709" height="302" loading="lazy" class="bg-white p-1 h-16 w-auto rounded"><p class="mt-4 text-white/75 max-w-sm">Φροντιστήρια Μέσης Εκπαίδευσης Αθέρα Σοφία, Πάτημα Χαλανδρίου.</p></div>
+      <nav aria-label="Ενότητες"><ul class="grid gap-2 font-medium">
+        <% if (programmes.length) { %><li><a class="hover:text-green" href="#programmata">Προγράμματα σπουδών</a></li><% } %>
+        <% if (services.length) { %><li><a class="hover:text-green" href="#services">Εκπαιδευτικές υπηρεσίες</a></li><% } %>
+        <li><a class="hover:text-green" href="#sep">Σ.Ε.Π.</a></li>
+        <li><a class="hover:text-green" href="#dimotiko">Δημοτικό</a></li>
+        <li><a class="hover:text-green" href="#contact">Επικοινωνία</a></li>
+      </ul></nav>
+      <% if (contact.social.length) { %>
+      <ul class="flex gap-3 self-start">
+        <% for (const s of contact.social) { %>
+        <li><a href="<%= s.href %>" class="btn !px-3 border-2 border-white/40 hover:border-green" aria-label="<%= s.label %>" rel="noopener">
+          <% if (s.label === 'Facebook') { %><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V5h-3c-2.8 0-4 1.7-4 4v2H7v4h3v8h4v-8h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"/></svg><% } else { %><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><% } %>
+        </a></li>
+        <% } %>
+      </ul>
+      <% } %>
+    </div>
+    <p class="wrap border-t border-white/15 py-6 text-white/75">© <%= year %> Φροντιστήρια Μέσης Εκπαίδευσης Αθέρα Σοφία</p>
+  </footer>
+
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/js/site.js" defer></script>
+<% if (snow) { %>
+  <button type="button" id="snowToggle" class="snow-toggle" aria-pressed="false" hidden>Σταμάτημα χιονιού</button>
+  <script src="/js/snow.js" defer></script>
+<% } %>
+</body>
+</html>

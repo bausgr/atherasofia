@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Φωτογραφίες · Διαχείριση Αθέρα Σοφία</title>
+  <link rel="icon" href="/images/favicon.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-page="gallery" class="invisible">
+  <div class="flex min-h-screen">
+    <div id="sidebar-slot"></div>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <div id="header-slot"></div>
+      <main class="flex-1 p-4 sm:p-8">
+        <h1 class="text-3xl font-black sm:text-4xl">Φωτογραφίες</h1>
+        <p class="mt-1 text-graphite">Οι φωτογραφίες της ενότητας «Οι χώροι μας», με τη σειρά που εμφανίζονται.</p>
+
+        <label for="file" class="drop mt-8 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-ink/30 bg-white p-8 text-center hover:border-ink">
+          <i aria-hidden="true" class="fas fa-cloud-arrow-up text-3xl text-graphite"></i>
+          <span class="text-xl font-extrabold">Σύρετε φωτογραφίες εδώ ή επιλέξτε αρχεία</span>
+          <span class="text-graphite" id="file-hint">JPG, PNG ή WebP, έως 4 MB η καθεμία.</span>
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only" aria-describedby="file-hint">
+        </label>
+        <p id="upStatus" class="mt-2 font-medium" role="status"></p>
+        <p id="upErr" class="mt-2 hidden font-medium text-danger" role="alert"></p>
+
+        <ol class="mt-8 grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4" id="grid"></ol>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="editDlg" aria-labelledby="editTitle" class="dlg">
+    <form class="p-6 sm:p-8" id="editForm" novalidate>
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="editTitle" class="text-2xl font-black">Στοιχεία φωτογραφίας</h2>
+        <button type="button" class="icon-btn -mr-2 -mt-2" data-close aria-label="Κλείσιμο"><i aria-hidden="true" class="fas fa-xmark"></i></button>
+      </div>
+      <img id="e-img" alt="" class="mt-5 aspect-[4/3] w-full rounded-md bg-leaf object-cover">
+      <div class="mt-5 grid gap-5">
+        <p data-form-error class="form-error hidden" role="alert"></p>
+        <div><label class="label" for="e-alt">Περιγραφή (για αναγνώστες οθόνης)</label><input id="e-alt" name="alt" class="field" required maxlength="200" aria-describedby="e-alt-hint e-alt-err"><p id="e-alt-hint" class="hint">Τι δείχνει η φωτογραφία, π.χ. «Αίθουσα με τραπέζι μελέτης και πίνακα».</p><p id="e-alt-err" data-field-error="alt" class="field-error hidden"></p></div>
+        <div class="w-40"><label class="label" for="e-order">Σειρά εμφάνισης</label><input id="e-order" name="order" type="number" min="1" max="999" class="field" required aria-describedby="e-order-err"><p id="e-order-err" data-field-error="order" class="field-error hidden"></p></div>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-end gap-2">
+        <button type="button" class="btn btn-line" data-close>Ακύρωση</button>
+        <button type="submit" class="btn btn-ink" id="saveBtn">Αποθήκευση φωτογραφίας</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/admin/js/gallery.js"></script>
+</body>
+</html>
