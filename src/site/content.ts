@@ -2,8 +2,8 @@
 // Not in the database on purpose: they change rarely and need no admin screen.
 export const contact = {
   /** As shown, e.g. '210 6800000'. The tel: link is built from the digits. */
-  phone: '',
-  email: '',
+  phone: '210 608 0531',
+  email: 'info@atherasofia.gr',
   /** E.g. 'Δευτέρα–Παρασκευή 14:00–21:00'. */
   hours: '',
   facebook: '',
