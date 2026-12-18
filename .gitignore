@@ -11,3 +11,4 @@ src/generated/
 # Built at npm run build / dev (Tailwind output and vendor files copied from node_modules)
 public/css/
 public/vendor/
+.claude/
