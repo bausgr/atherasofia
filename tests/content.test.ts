@@ -2,7 +2,7 @@
 // dashboard hints and the mail settings. None of them touch the database.
 import { describe, expect, it } from 'vitest';
 import { sanitizeNewsHtml } from '../src/lib/sanitize.js';
-import { isBlobUrl, sniffType } from '../src/lib/upload.js';
+import { isBlobUrl, sniffType, uploadsConfigured } from '../src/lib/upload.js';
 import { mailConfig } from '../src/lib/mail.js';
 import { contactSchema } from '../src/contact/routes.js';
 import { attentionItems } from '../src/stats/attention.js';
@@ -45,6 +45,14 @@ describe('sniffType', () => {
     expect(sniffType(jpeg, 'pdf')).toBeNull();
     expect(sniffType(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'), 'image')).toBeNull();
     expect(sniffType(Buffer.alloc(0), 'image')).toBeNull();
+  });
+});
+
+describe('uploadsConfigured', () => {
+  it('needs a Blob token or a Blob store id', () => {
+    expect(uploadsConfigured({})).toBe(false);
+    expect(uploadsConfigured({ BLOB_READ_WRITE_TOKEN: 'vercel_blob_rw_test' })).toBe(true);
+    expect(uploadsConfigured({ BLOB_STORE_ID: 'store_test' })).toBe(true);
   });
 });
 

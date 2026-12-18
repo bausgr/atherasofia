@@ -104,7 +104,7 @@ Deploys go through Git: a branch push creates a Preview, a merge into `main` rel
 
 - Vercel project settings: Node.js 22.x.
 - Storage: Prisma Postgres (separate databases for Production and Preview) and a Blob store.
-- Environment variables (Sensitive): `JWT_SECRET` (different per environment), `RATE_LIMIT_STORE=memory`, `BLOB_READ_WRITE_TOKEN`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `CONTACT_FROM`. The database variables come from the Prisma Postgres integration.
+- Environment variables (Sensitive): `JWT_SECRET` (different per environment), `RATE_LIMIT_STORE=memory`, `BLOB_STORE_ID` (set by the Blob store integration; one public store per environment), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `CONTACT_FROM`. The database variables come from the Prisma Postgres integration.
 - `vercel-build` runs `prisma migrate deploy` on Production only. The Preview database is migrated and seeded from the PC.
 - The CDN serves `public/`; the server function renders `/` and answers `/api/*`.
 
