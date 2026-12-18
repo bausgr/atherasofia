@@ -58,6 +58,7 @@ The website of Φροντιστήρια Μέσης Εκπαίδευσης Αθέ
 
 - Follow the `vercel-deploy` skill. Git-only deploys. `vercel-build` runs `prisma migrate deploy` only when `VERCEL_ENV=production`, then `npm run build`.
 - Env vars (dashboard, Sensitive): Prisma Postgres (separate Production and Preview databases), `JWT_SECRET` per environment, `RATE_LIMIT_STORE=memory`, `BLOB_STORE_ID` (Blob store integration; one public store per environment, Production's connected with prefix `BLOB_PROD` and copied into a Production-only `BLOB_STORE_ID`), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `CONTACT_FROM`. `SEED_ADMIN_*` are only for seeding from the PC.
+- **`sanitize-html` is pinned to 2.19.0 with `overrides` → `htmlparser2 ^10.1.0`.** `sanitize-html` is CommonJS and 2.19 needs `htmlparser2` 12, which is ESM-only; Vercel's Node cannot `require()` ES modules, so every request crashed (`ERR_REQUIRE_ESM`). Older `sanitize-html` versions have known XSS advisories, hence the override. `tests/content.test.ts` loads it with `--no-experimental-require-module` to catch a regression. Remove the override only after checking a Preview.
 
 ## Design
 

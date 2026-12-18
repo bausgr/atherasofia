@@ -1,5 +1,6 @@
 // Unit tests for the content helpers: HTML sanitising, upload checks, the public page view model,
 // dashboard hints and the mail settings. None of them touch the database.
+import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { sanitizeNewsHtml } from '../src/lib/sanitize.js';
 import { isBlobUrl, sniffType, uploadsConfigured } from '../src/lib/upload.js';
@@ -24,6 +25,19 @@ describe('sanitizeNewsHtml', () => {
     expect(sanitizeNewsHtml('<a href="https://example.com" target="_blank">x</a>')).toBe(
       '<a href="https://example.com" rel="noopener noreferrer nofollow">x</a>',
     );
+  });
+});
+
+describe('sanitize-html on Vercel', () => {
+  // Vercel's Node cannot require() ES modules, and sanitize-html is CommonJS. Its newest htmlparser2 is
+  // ESM-only, which crashed every request. package.json pins a CommonJS-compatible htmlparser2 (overrides).
+  it('loads without require(esm), as on Vercel', () => {
+    const out = execFileSync(
+      process.execPath,
+      ['--no-experimental-require-module', '-e', "console.log(require('sanitize-html')('<p>a</p>'))"],
+      { encoding: 'utf8' },
+    );
+    expect(out.trim()).toBe('<p>a</p>');
   });
 });
 
