@@ -70,8 +70,9 @@ export function singleFile(kind: UploadKind): RequestHandler {
   };
 }
 
+/** Blob works with a read-write token (local use) or, on Vercel, with the store id plus the platform's OIDC sign-in. */
 export function uploadsConfigured(env: NodeJS.ProcessEnv = process.env) {
-  return Boolean(env.BLOB_READ_WRITE_TOKEN);
+  return Boolean(env.BLOB_READ_WRITE_TOKEN || env.BLOB_STORE_ID);
 }
 
 /** Stores the file in Vercel Blob under a random name and returns its public URL. */
@@ -110,7 +111,7 @@ export async function removeFile(url: string | null | undefined) {
 /** Express handler answering 503 when Blob is not configured (no token in this environment). */
 export function requireUploads(_req: Request, res: Response, next: NextFunction) {
   if (!uploadsConfigured()) {
-    res.status(503).json({ error: 'Η αποθήκευση αρχείων δεν έχει ρυθμιστεί (BLOB_READ_WRITE_TOKEN).' });
+    res.status(503).json({ error: 'Η αποθήκευση αρχείων δεν έχει ρυθμιστεί (BLOB_STORE_ID ή BLOB_READ_WRITE_TOKEN).' });
     return;
   }
   next();

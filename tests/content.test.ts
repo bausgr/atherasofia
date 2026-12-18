@@ -1,8 +1,9 @@
 // Unit tests for the content helpers: HTML sanitising, upload checks, the public page view model,
 // dashboard hints and the mail settings. None of them touch the database.
+import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { sanitizeNewsHtml } from '../src/lib/sanitize.js';
-import { isBlobUrl, sniffType } from '../src/lib/upload.js';
+import { isBlobUrl, sniffType, uploadsConfigured } from '../src/lib/upload.js';
 import { mailConfig } from '../src/lib/mail.js';
 import { contactSchema } from '../src/contact/routes.js';
 import { attentionItems } from '../src/stats/attention.js';
@@ -27,6 +28,19 @@ describe('sanitizeNewsHtml', () => {
   });
 });
 
+describe('sanitize-html on Vercel', () => {
+  // Vercel's Node cannot require() ES modules, and sanitize-html is CommonJS. Its newest htmlparser2 is
+  // ESM-only, which crashed every request. package.json pins a CommonJS-compatible htmlparser2 (overrides).
+  it('loads without require(esm), as on Vercel', () => {
+    const out = execFileSync(
+      process.execPath,
+      ['--no-experimental-require-module', '-e', "console.log(require('sanitize-html')('<p>a</p>'))"],
+      { encoding: 'utf8' },
+    );
+    expect(out.trim()).toBe('<p>a</p>');
+  });
+});
+
 describe('sniffType', () => {
   const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0]);
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0]);
@@ -45,6 +59,14 @@ describe('sniffType', () => {
     expect(sniffType(jpeg, 'pdf')).toBeNull();
     expect(sniffType(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'), 'image')).toBeNull();
     expect(sniffType(Buffer.alloc(0), 'image')).toBeNull();
+  });
+});
+
+describe('uploadsConfigured', () => {
+  it('needs a Blob token or a Blob store id', () => {
+    expect(uploadsConfigured({})).toBe(false);
+    expect(uploadsConfigured({ BLOB_READ_WRITE_TOKEN: 'vercel_blob_rw_test' })).toBe(true);
+    expect(uploadsConfigured({ BLOB_STORE_ID: 'store_test' })).toBe(true);
   });
 });
 
